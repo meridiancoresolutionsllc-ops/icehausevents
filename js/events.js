@@ -55,18 +55,21 @@
 
 	// Keep events in date order, soonest first. A ticket sorts by its own date;
 	// a group (Haus 57 Thursdays) sorts by its next remaining date, so it moves
-	// down the page as its earlier dates pass.
+	// down the page as its earlier dates pass. A ticket marked data-pin="top"
+	// (e.g. a featured NYE) always sorts ahead of everything else, regardless
+	// of its own date, until its data-event-date passes and it's removed above.
 	var list = document.querySelector('.events');
 	if (list) {
 		var sortDate = function (el) {
+			var prefix = el.getAttribute('data-pin') === 'top' ? '0-' : '1-';
 			if (el.classList.contains('event-group')) {
 				var dates = Array.prototype.map.call(
 					el.querySelectorAll('[data-event-date]'),
 					function (d) { return d.getAttribute('data-event-date'); }
 				).sort();
-				return dates[0] || el.getAttribute('data-event-date') || '9999-12-31';
+				return prefix + (dates[0] || el.getAttribute('data-event-date') || '9999-12-31');
 			}
-			return el.getAttribute('data-event-date') || '9999-12-31';
+			return prefix + (el.getAttribute('data-event-date') || '9999-12-31');
 		};
 		// Weekly cards (Haus 57): only the soonest remaining one stays on the page,
 		// so exactly one Thursday "pops up" each week alongside the main events.

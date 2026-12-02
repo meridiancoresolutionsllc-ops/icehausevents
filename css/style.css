@@ -295,6 +295,24 @@ a:hover { color: var(--accent); }
 /* Gold variant for the GALLERY '27 New Year's Eve feature */
 .ticket--gold { --accent: #E8C27A; --accent-hover: #F2D6A0; border-color: #4A3D24; box-shadow: 0 30px 90px rgba(232, 194, 122, 0.10); }
 .ticket--gold .ticket-body { border-left-color: #5A4A2A; }
+
+/* Featured banner: pins a ticket to the top of the list (see js/events.js
+   data-pin) and calls it out with a bar across the top of the card. */
+.ticket--featured { box-shadow: 0 40px 130px rgba(232, 194, 122, 0.22); }
+.ticket-banner {
+	flex: 1 1 100%;
+	order: -1;
+	margin: 0;
+	padding: 16px 32px;
+	background: var(--accent);
+	color: var(--bg);
+	font-family: var(--display);
+	font-weight: 400;
+	font-size: 17px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-align: center;
+}
 .tiers { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .tier { border: 1px solid #3A3220; border-radius: 14px; padding: 14px 16px; background: rgba(232, 194, 122, 0.05); }
 .tier-name { margin: 0; font-family: var(--display); font-size: 20px; line-height: 1.05; text-transform: uppercase; color: var(--accent); }
